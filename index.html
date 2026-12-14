@@ -4,17 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Portfolio | Samiyyah Adams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #111111;
-      --surface: #1b1b1b;
-      --card: #151515;
-      --text: #f5f5f5;
-      --muted: #cfcfcf;
-      --accent: #8fd3ff;
-      --accent-dark: #0e2230;
-      --border: #3a3a3a;
-      --focus: #ffd166;
+      --bg: #FFF9EE;
+      --surface: #FFF1C9;
+      --card: #FFFDF7;
+      --sand: #F7E7BE;
+      --text: #2B1B12;
+      --muted: #5C4335;
+      --accent: #F26419;
+      --accent-soft: #FFE0B8;
+      --border: #2B1B12;
+      --focus: #D94E0F;
     }
 
     * {
@@ -27,14 +31,17 @@
 
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#E8D4A8 1px, transparent 1px);
+      background-size: 24px 24px;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     a {
-      color: var(--accent);
+      color: #B84208;
+      font-weight: 600;
     }
 
     a:focus-visible,
@@ -42,18 +49,20 @@
     [tabindex]:focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 4px;
-      border-radius: 4px;
+      border-radius: 6px;
     }
 
     .skip-link {
       position: absolute;
       left: -9999px;
       top: 0;
-      background: var(--focus);
-      color: #111111;
-      padding: 0.75rem 1rem;
+      background: var(--accent);
+      color: #FFFDF7;
+      padding: 0.75rem 1.1rem;
       z-index: 1000;
-      font-weight: bold;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 8px;
     }
 
     .skip-link:focus {
@@ -62,12 +71,12 @@
     }
 
     header {
-      border-bottom: 1px solid var(--border);
-      background: #161616;
+      border-bottom: 2px solid var(--border);
+      background: var(--surface);
     }
 
     .wrap {
-      width: min(1000px, calc(100% - 2rem));
+      width: min(1020px, calc(100% - 2rem));
       margin: 0 auto;
     }
 
@@ -76,68 +85,97 @@
     }
 
     .eyebrow {
-      color: var(--accent);
-      font-weight: bold;
-      margin: 0 0 0.5rem;
+      display: inline-block;
+      background: var(--accent);
+      color: #FFFDF7;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.85rem;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0 var(--border);
+      margin: 0 0 1rem;
       letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
     h1,
     h2,
-    h3,
+    h3 {
+      font-family: 'Fraunces', Georgia, serif;
+      line-height: 1.2;
+      margin-top: 0;
+      color: var(--text);
+    }
+
     h4 {
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
       line-height: 1.25;
       margin-top: 0;
     }
 
     h1 {
-      font-size: clamp(2rem, 5.5vw, 3.35rem);
-      margin-bottom: 0.75rem;
+      font-size: clamp(2.1rem, 5.5vw, 3.5rem);
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
     }
 
     .hero p {
       max-width: 720px;
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 1.08rem;
     }
 
     nav {
-      border-top: 1px solid var(--border);
+      border-top: 2px solid var(--border);
+      background: var(--card);
     }
 
     nav ul {
       list-style: none;
       display: flex;
-      gap: 1.25rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
-      padding: 1rem 0;
+      padding: 0.9rem 0;
       margin: 0;
     }
 
     nav a {
+      display: inline-block;
       text-decoration: none;
-      font-weight: bold;
+      color: var(--text);
+      font-weight: 700;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
     nav a:hover {
-      text-decoration: underline;
+      background: var(--accent-soft);
+      border-color: var(--border);
+      transform: translateY(-1px);
     }
 
     main {
-      padding: 2rem 0 4rem;
+      padding: 2.5rem 0 4.5rem;
     }
 
     section {
-      margin-bottom: 2rem;
+      margin-bottom: 2.25rem;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 6px 6px 0 var(--border);
+      padding: 2rem;
     }
 
     h2 {
-      font-size: 1.65rem;
-      margin-bottom: 1rem;
+      font-size: 1.85rem;
+      margin-bottom: 1.1rem;
+      display: inline-block;
+      padding-bottom: 0.25rem;
+      border-bottom: 3px solid var(--accent);
     }
 
     p:last-child {
@@ -146,31 +184,41 @@
 
     .skills-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 0.85rem;
       padding: 0;
-      margin: 0;
+      margin: 0.5rem 0 0;
       list-style: none;
     }
 
     .skills-list li {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.75rem 0.9rem;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 0.8rem 1rem;
       background: var(--card);
+      font-weight: 600;
+      box-shadow: 3px 3px 0 var(--border);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .skills-list li:hover {
+      background: var(--accent-soft);
+      transform: translate(-1px, -1px);
     }
 
     .projects-stack {
       display: flex;
       flex-direction: column;
-      gap: 2rem;
+      gap: 2.25rem;
+      margin-top: 0.5rem;
     }
 
     .project-card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--border);
+      padding: 1.75rem;
     }
 
     .project-header {
@@ -179,54 +227,65 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 1rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.15rem;
     }
 
     .project-header h3 {
-      font-size: 1.4rem;
-      margin-bottom: 0.45rem;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
     }
 
     .project-meta {
       display: inline-block;
       margin: 0;
-      padding: 0.3rem 0.7rem;
-      border: 1px solid var(--accent);
+      padding: 0.3rem 0.8rem;
+      background: var(--accent-soft);
+      border: 2px solid var(--border);
       border-radius: 999px;
-      color: var(--accent);
-      font-size: 0.88rem;
-      font-weight: bold;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
     .btn-live {
       display: inline-block;
       background: var(--accent);
-      color: #111111;
+      color: #FFFDF7;
       text-decoration: none;
-      font-weight: bold;
-      padding: 0.6rem 1.1rem;
-      border-radius: 8px;
-      transition: opacity 0.2s ease;
+      font-weight: 700;
+      padding: 0.65rem 1.25rem;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 3px 3px 0 var(--border);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
     .btn-live:hover {
-      opacity: 0.9;
+      background: #D94E0F;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--border);
+    }
+
+    .btn-live:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
     }
 
     .media-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-      margin: 1.25rem 0;
+      gap: 1.1rem;
+      margin: 1.35rem 0;
     }
 
     .media-box {
-      background: #101010;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      background: var(--sand);
+      border: 2px solid var(--border);
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      margin: 0;
     }
 
     .media-box img,
@@ -235,50 +294,52 @@
       height: 240px;
       object-fit: cover;
       display: block;
-      background: #0a0a0a;
+      background: #2B1B12;
     }
 
     .media-caption {
-      padding: 0.6rem 0.85rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+      border-top: 2px solid var(--border);
+      background: var(--surface);
       margin: 0;
     }
 
     .single-media {
-      margin: 1.25rem 0;
+      margin: 1.35rem 0;
     }
 
     .single-media img {
       width: 100%;
-      max-height: 380px;
+      max-height: 390px;
       object-fit: cover;
       display: block;
-      border-radius: 10px 10px 0 0;
     }
 
     .detail-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1rem;
-      margin-top: 1.25rem;
+      margin-top: 1.35rem;
     }
 
     .detail-block {
-      background: #1a1a1a;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 1rem 1.15rem;
+      background: var(--sand);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
     }
 
     .detail-block h4 {
-      color: var(--accent);
-      font-size: 1rem;
+      color: #B84208;
+      font-size: 0.92rem;
+      font-weight: 700;
       margin-bottom: 0.5rem;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.05em;
     }
 
     .detail-block p {
@@ -292,18 +353,24 @@
     }
 
     .project-list {
-      padding-left: 1.25rem;
+      padding-left: 1.3rem;
       margin: 0.5rem 0 0;
     }
 
     .project-list li {
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-list li:last-child {
+      margin-bottom: 0;
     }
 
     footer {
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      padding: 1.5rem 0 2rem;
+      border-top: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      padding: 1.75rem 0 2.25rem;
     }
 
     @media (max-width: 640px) {
@@ -312,12 +379,13 @@
       }
 
       nav ul {
-        gap: 0.75rem;
+        gap: 0.5rem;
       }
 
       section,
       .project-card {
-        padding: 1.15rem;
+        padding: 1.25rem;
+        box-shadow: 4px 4px 0 var(--border);
       }
 
       .media-box img,
@@ -332,11 +400,11 @@
 
   <header>
     <div class="wrap hero">
-      <p class="eyebrow">Student Portfolio</p>
+      <p class="eyebrow">Student Portfolio • Class of 2029</p>
       <h1>Computer Science &amp; Digital Media and Marketing Student</h1>
       <p>
         Sophomore at Alvernia University studying Computer Science and Digital Media &amp; Marketing,
-        with an expected graduation year of 2029.
+        building interactive web apps, games, and accessible user experiences.
       </p>
     </div>
 
@@ -344,6 +412,7 @@
       <div class="wrap">
         <ul>
           <li><a href="#about">About</a></li>
+          <li><a href="#highlights">Highlights</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
         </ul>
@@ -355,20 +424,66 @@
     <section id="about" tabindex="-1">
       <h2>About</h2>
       <p>
-        I am a sophomore at Alvernia University majoring in Computer Science and Digital Media &amp; Marketing.
-        My approved experience includes C++ coding, front-end web development (HTML, CSS, JavaScript),
-        data collection and review, customer assistance, arcade game cleaning and repair, and community service.
+        I am Samiyyah Adams, a sophomore at Alvernia University (Class of 2029) majoring in
+        <strong>Computer Science</strong> and <strong>Digital Media &amp; Marketing</strong>. I enjoy
+        combining programming, interactive design, and user-centered testing to build practical web
+        applications and games—from rhythm games and 3D geospatial internship tours to accessible
+        academic tools and API-powered game discovery platforms.
       </p>
       <p>
-        I also studied Culinary Arts at Delaware County Technical Schools and completed general education
-        at Cardinal O'Hara High School.
+        My background includes C++, JSON, and Python coding, front-end web development (HTML, CSS, JavaScript),
+        API integration, data collection and review, customer assistance, arcade game cleaning and repair,
+        and community service. Before attending Alvernia University, I studied Culinary Arts at
+        Delaware County Technical Schools and completed my general education at Cardinal O'Hara High School.
       </p>
+
+      <div id="ai-use" class="detail-block" style="margin-top: 1.5rem;">
+        <h4>AI Use Statement</h4>
+        <p>
+          Artificial Intelligence tools (such as ChatGPT) were used as a development, troubleshooting,
+          and documentation assistant across my web and game projects—not as a replacement for my own
+          design decisions, coding review, or testing.
+        </p>
+        <p>
+          For every project in this portfolio, I defined the goals, audience, and visual direction,
+          reviewed all AI-generated code before integrating it, and rejected suggestions that hurt
+          usability, accuracy, or existing functionality. Because AI outputs can contain errors or
+          overlook edge cases, I verified every feature through hands-on browser testing, keyboard
+          accessibility checks, mobile viewport testing, and automated test suites.
+        </p>
+      </div>
+    </section>
+
+    <section id="highlights" tabindex="-1">
+      <h2>Highlights / Qualifications</h2>
+      <ul class="project-list">
+        <li>
+          <strong>Academic Focus:</strong> Sophomore at Alvernia University (Class of 2029) pursuing a dual major
+          in Computer Science and Digital Media &amp; Marketing, combining software development with user-centered visual design.
+        </li>
+        <li>
+          <strong>Full-Stack &amp; Interactive Development:</strong> Experienced in building and deploying responsive
+          web applications and browser games using HTML, CSS, JavaScript, C++, CesiumJS, Supabase authentication, and external APIs.
+        </li>
+        <li>
+          <strong>User-Driven Design &amp; Accessibility:</strong> Proven track record of translating user feedback
+          and playtesting into accessible, mobile-friendly interfaces—including keyboard navigation, responsive layouts, and clear visual hierarchy.
+        </li>
+        <li>
+          <strong>Quality Assurance &amp; Testing:</strong> Skilled in validating software reliability through
+          structured manual test logs, automated test suites, data review, and iterative debugging across desktop and mobile devices.
+        </li>
+        <li>
+          <strong>Technical Support &amp; Collaboration:</strong> Brings hands-on hardware troubleshooting from
+          arcade game cleaning and repair alongside strong customer assistance, community service, and team coding experience.
+        </li>
+      </ul>
     </section>
 
     <section id="skills" tabindex="-1">
       <h2>Skills</h2>
       <ul class="skills-list">
-        <li>C++ coding</li>
+        <li>C++, JSON &amp; Python coding</li>
         <li>HTML, CSS &amp; JavaScript</li>
         <li>Responsive &amp; accessible web design</li>
         <li>API integration &amp; testing</li>
@@ -595,56 +710,4 @@
               </p>
               <p>
                 During phone-screen testing, longer month names initially overlapped with the next-month arrow button,
-                causing a mobile navigation failure. I adjusted the responsive header spacing so all month titles fit
-                cleanly on small screens, and verified full keyboard focus restoration when opening and closing event
-                modals—completing 13 user-confirmed tests with zero failures.
-              </p>
-            </div>
-
-            <div class="detail-block">
-              <h4>Honest AI Use</h4>
-              <p>
-                I used AI assistance to organize semantic HTML structure, refine responsive CSS layouts for mobile
-                viewports, and verify keyboard accessibility behavior (such as Escape-key closing and returning focus to
-                the selected calendar date button). I reviewed every code suggestion before integrating it, preserved
-                Alvernia University's visual branding, and personally executed all 13 desktop and mobile tests.
-              </p>
-            </div>
-
-            <div class="detail-block">
-              <h4>What I'd Do Next</h4>
-              <p>
-                Next, I would add visual "Date Changed / Updated" badges that highlight recently modified university
-                deadlines alongside their previous dates, and connect the calendar to a lightweight admin editor so
-                staff can update academic dates without editing HTML or JavaScript directly.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 5: C++ DICE GAME -->
-        <article class="project-card">
-          <div class="project-header">
-            <div>
-              <h3>Dice Game — C++ Group Coding Project</h3>
-              <p class="project-meta">C++ • Group Collaboration • Completed</p>
-            </div>
-          </div>
-          <ul class="project-list">
-            <li>Participated in a group coding project using C++ to create a dice game.</li>
-            <li>Responsible for coding an individual version of the project.</li>
-            <li>Completed a functioning version of the dice game.</li>
-          </ul>
-        </article>
-
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p>Student portfolio built from approved facts and verified project testing.</p>
-    </div>
-  </footer>
-</body>
-</html>
+                causing a mobile navigation failure.
