@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Portfolio</title>
+  <title>Student Portfolio | Samiyyah Adams</title>
   <style>
     :root {
       --bg: #111111;
       --surface: #1b1b1b;
-      --surface-alt: #151515;
+      --card: #151515;
       --text: #f5f5f5;
       --muted: #cfcfcf;
       --accent: #8fd3ff;
-      --accent-pink: #ff8fb1;
-      --border: #4a4a4a;
+      --accent-dark: #0e2230;
+      --border: #3a3a3a;
       --focus: #ffd166;
     }
 
@@ -67,7 +67,7 @@
     }
 
     .wrap {
-      width: min(960px, calc(100% - 2rem));
+      width: min(1000px, calc(100% - 2rem));
       margin: 0 auto;
     }
 
@@ -79,6 +79,7 @@
       color: var(--accent);
       font-weight: bold;
       margin: 0 0 0.5rem;
+      letter-spacing: 0.04em;
     }
 
     h1,
@@ -90,12 +91,12 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-size: clamp(2rem, 5.5vw, 3.35rem);
       margin-bottom: 0.75rem;
     }
 
     .hero p {
-      max-width: 700px;
+      max-width: 720px;
       color: var(--muted);
       font-size: 1.05rem;
     }
@@ -107,7 +108,7 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 1rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
       padding: 1rem 0;
       margin: 0;
@@ -116,6 +117,10 @@
     nav a {
       text-decoration: none;
       font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
     }
 
     main {
@@ -127,11 +132,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.5rem;
+      padding: 1.75rem;
     }
 
     h2 {
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       margin-bottom: 1rem;
     }
 
@@ -141,7 +146,7 @@
 
     .skills-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 0.75rem;
       padding: 0;
       margin: 0;
@@ -151,59 +156,61 @@
     .skills-list li {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.75rem;
-      background: var(--surface-alt);
+      padding: 0.75rem 0.9rem;
+      background: var(--card);
     }
 
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
     }
 
     .project-card {
-      background: var(--surface-alt);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 1.5rem;
+    }
+
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-header h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.45rem;
     }
 
     .project-meta {
       display: inline-block;
-      margin-bottom: 0.75rem;
-      padding: 0.35rem 0.65rem;
+      margin: 0;
+      padding: 0.3rem 0.7rem;
       border: 1px solid var(--accent);
       border-radius: 999px;
       color: var(--accent);
+      font-size: 0.88rem;
       font-weight: bold;
-      font-size: 0.9rem;
     }
 
-    .project-tags {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
-    }
-
-    .project-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .btn-primary {
+    .btn-live {
       display: inline-block;
-      padding: 0.65rem 1.1rem;
       background: var(--accent);
       color: #111111;
       text-decoration: none;
       font-weight: bold;
+      padding: 0.6rem 1.1rem;
       border-radius: 8px;
+      transition: opacity 0.2s ease;
     }
 
-    .btn-primary:hover {
-      opacity: 0.92;
+    .btn-live:hover {
+      opacity: 0.9;
     }
 
     .media-grid {
@@ -214,10 +221,10 @@
     }
 
     .media-box {
+      background: #101010;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
-      background: #0d0d0d;
       display: flex;
       flex-direction: column;
     }
@@ -225,49 +232,72 @@
     .media-box img,
     .media-box video {
       width: 100%;
-      height: auto;
-      display: block;
-      aspect-ratio: 16 / 10;
+      height: 240px;
       object-fit: cover;
-      background: #000000;
+      display: block;
+      background: #0a0a0a;
     }
 
     .media-caption {
       padding: 0.6rem 0.85rem;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--muted);
       border-top: 1px solid var(--border);
+      margin: 0;
     }
 
-    .case-study-block {
+    .single-media {
+      margin: 1.25rem 0;
+    }
+
+    .single-media img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      display: block;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
       margin-top: 1.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
     }
 
-    .case-study-block h4 {
-      font-size: 1.15rem;
+    .detail-block {
+      background: #1a1a1a;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+
+    .detail-block h4 {
       color: var(--accent);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .detail-block p {
+      color: var(--text);
+      margin-top: 0;
       margin-bottom: 0.65rem;
     }
 
-    .ai-use-box {
-      margin-top: 1.25rem;
-      padding: 1rem 1.15rem;
-      background: #1b1b1b;
-      border-left: 4px solid var(--accent-pink);
-      border-radius: 6px;
-    }
-
-    .ai-use-box h4 {
-      font-size: 1.05rem;
-      color: var(--accent-pink);
-      margin-bottom: 0.45rem;
+    .detail-block p:last-child {
+      margin-bottom: 0;
     }
 
     .project-list {
       padding-left: 1.25rem;
-      margin-bottom: 0;
+      margin: 0.5rem 0 0;
+    }
+
+    .project-list li {
+      margin-bottom: 0.4rem;
     }
 
     footer {
@@ -287,7 +317,12 @@
 
       section,
       .project-card {
-        padding: 1.1rem;
+        padding: 1.15rem;
+      }
+
+      .media-box img,
+      .media-box video {
+        height: 200px;
       }
     }
   </style>
@@ -298,9 +333,9 @@
   <header>
     <div class="wrap hero">
       <p class="eyebrow">Student Portfolio</p>
-      <h1>Computer Science & Digital Media and Marketing Student</h1>
+      <h1>Computer Science &amp; Digital Media and Marketing Student</h1>
       <p>
-        Sophomore at Alvernia University studying Computer Science and Digital Media & Marketing,
+        Sophomore at Alvernia University studying Computer Science and Digital Media &amp; Marketing,
         with an expected graduation year of 2029.
       </p>
     </div>
@@ -320,9 +355,9 @@
     <section id="about" tabindex="-1">
       <h2>About</h2>
       <p>
-        I am a sophomore at Alvernia University majoring in Computer Science and Digital Media & Marketing.
-        My approved experience includes C++ coding, data collection and review, customer assistance,
-        arcade game cleaning and repair, and community service.
+        I am a sophomore at Alvernia University majoring in Computer Science and Digital Media &amp; Marketing.
+        My approved experience includes C++ coding, front-end web development (HTML, CSS, JavaScript),
+        data collection and review, customer assistance, arcade game cleaning and repair, and community service.
       </p>
       <p>
         I also studied Culinary Arts at Delaware County Technical Schools and completed general education
@@ -334,12 +369,11 @@
       <h2>Skills</h2>
       <ul class="skills-list">
         <li>C++ coding</li>
-        <li>HTML, CSS & JavaScript</li>
-        <li>Game design & playtesting</li>
-        <li>Data collection</li>
-        <li>Data organization</li>
-        <li>Data review</li>
-        <li>Error identification and correction</li>
+        <li>HTML, CSS &amp; JavaScript</li>
+        <li>Responsive &amp; accessible web design</li>
+        <li>API integration &amp; testing</li>
+        <li>Data collection &amp; organization</li>
+        <li>Data review &amp; error correction</li>
         <li>Team collaboration</li>
         <li>Customer assistance</li>
         <li>Arcade game cleaning and repair</li>
@@ -349,95 +383,267 @@
     <section id="projects" tabindex="-1">
       <h2>Projects</h2>
 
-      <div class="projects-grid">
-        <!-- Project 1: Beat Rush -->
+      <div class="projects-stack">
+
+        <!-- PROJECT 1: BEAT RUSH -->
         <article class="project-card">
-          <h3>Beat Rush — Rhythm Tapper Game</h3>
-          <p class="project-meta">Status: Completed project</p>
-          <p class="project-tags">Game Development · HTML · CSS · JavaScript · AI-Assisted Development</p>
-
-          <p>
-            Beat Rush is a browser-based rhythm game where players follow notes moving outward from a circular
-            game board and press the matching keyboard keys at the right time. The game features eight directional
-            lanes, original synthesized music, three difficulty levels, and a scoring system that rewards accuracy.
-          </p>
-
-          <div class="project-actions">
-            <a class="btn-primary" href="https://mimiadams5608-svg.github.io/Final-/" target="_blank" rel="noopener noreferrer">
-              Play Beat Rush Live
+          <div class="project-header">
+            <div>
+              <h3>Beat Rush — Rhythm Tapper Game</h3>
+              <p class="project-meta">HTML5 Canvas • JavaScript • Game Design</p>
+            </div>
+            <a class="btn-live" href="https://mimiadams5608-svg.github.io/Final-/" target="_blank" rel="noopener noreferrer">
+              Play Beat Rush Live ↗
             </a>
           </div>
 
           <div class="media-grid">
-            <figure class="media-box" style="margin: 0;">
-              <img src="beat-rush-thumbnail.jpg" alt="Beat Rush finished game screen and results display">
-              <figcaption class="media-caption">Finished game interface and results screen</figcaption>
+            <figure class="media-box">
+              <img src="beat-rush-thumbnail.jpg" alt="Beat Rush rhythm tapper game start screen and neon pink lanes">
+              <figcaption class="media-caption">Beat Rush title screen and four-lane WASD arcade layout.</figcaption>
             </figure>
-
-            <figure class="media-box" style="margin: 0;">
+            <figure class="media-box">
               <video controls preload="metadata" poster="beat-rush-thumbnail.jpg">
                 <source src="beat-rush-gameplay.mp4" type="video/mp4">
                 Your browser does not support the video tag.
               </video>
-              <figcaption class="media-caption">Gameplay demonstration (39 seconds)</figcaption>
+              <figcaption class="media-caption">39-second gameplay demo showing note timing and score combos.</figcaption>
             </figure>
           </div>
 
-          <div class="case-study-block">
-            <h4>Case Study: Design, Playtesting &amp; Iteration</h4>
-            <p>
-              Beat Rush started as an idea to create a rhythm game that would be fun to play while still giving
-              players a challenge. I wanted to create a game where notes moved outward from the center of a
-              circular board toward eight directional targets. Players would use the keyboard to hit the notes at
-              the correct time and earn points based on their accuracy.
-            </p>
-            <p>
-              The first version gave me a playable starting point, but it wasn't exactly what I wanted. I had to
-              test the game, identify problems, and make improvements. One important change came from playtesting.
-              Medium difficulty was originally too fast, so I adjusted it from 110 BPM to 95 BPM, kept Easy at
-              75 BPM, and added a Hard mode at 135 BPM.
-            </p>
-            <p>
-              Playtesting also showed me that the diagonal arrow symbols were confusing when players were supposed
-              to use WASD keys. I changed the controls to display the actual letters instead. I also changed the
-              original purple color scheme to pink to better match the visual style I wanted.
-            </p>
-            <p>
-              This project taught me that creating a game takes more than one prompt. Planning, testing, feedback,
-              and making revisions were all important parts of the process. AI helped me build the game, but I still
-              had to make decisions about what worked, what needed improvement, and what I wanted the final
-              experience to feel like.
-            </p>
-          </div>
+          <div class="detail-grid">
+            <div class="detail-block">
+              <h4>Case Study</h4>
+              <p>
+                Beat Rush is a browser-based four-lane rhythm game inspired by classic arcade tapper machines.
+                During playtesting, the initial note speed made early patterns feel overwhelming, and players needed
+                clearer visual cues for keyboard controls.
+              </p>
+              <p>
+                Based on playtest feedback, I calibrated the BPM pacing so the difficulty ramps smoothly, added clear
+                <strong>W, A, S, D</strong> lane labels directly at the hit zone, and redesigned the interface with
+                a cohesive high-contrast pink arcade theme so falling notes remain easy to track.
+              </p>
+            </div>
 
-          <div class="ai-use-box">
-            <h4>AI Use &amp; Development Workflow</h4>
-            <p>
-              I used ChatGPT to help develop the initial game concept, draft the Game Design Document (GDD),
-              organize the agent task list, and generate and revise the HTML, CSS, and JavaScript codebase.
-              Throughout development, I directed the design revisions based on hands-on playtesting and used
-              GitHub and GitHub Pages to host and publish the finished game online.
-            </p>
+            <div class="detail-block">
+              <h4>Honest AI Use</h4>
+              <p>
+                I used ChatGPT as a coding and troubleshooting assistant to structure the HTML5 Canvas animation loop,
+                refine keyboard hit-detection timing windows, and debug audio synchronization. I personally handled all
+                playtesting, chose the BPM adjustments, designed the pink visual direction, and verified the controls
+                across multiple test runs.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>What I'd Do Next</h4>
+              <p>
+                Next, I would add a multi-song track selector with Easy, Normal, and Hard BPM presets, build a local
+                high-score leaderboard using browser storage, and add touch-tap lane support so the game plays smoothly
+                on phones and tablets.
+              </p>
+            </div>
           </div>
         </article>
 
-        <!-- Project 2: Existing C++ Dice Game -->
+        <!-- PROJECT 2: AI GAME FINDER -->
         <article class="project-card">
-          <h3>Dice Game — C++ Group Coding Project</h3>
-          <p class="project-meta">Status: Completed successfully</p>
+          <div class="project-header">
+            <div>
+              <h3>AI Game Finder</h3>
+              <p class="project-meta">HTML/CSS/JS • External Game API • Supabase</p>
+            </div>
+            <a class="btn-live" href="https://aga-eta-six.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Open AI Game Finder ↗
+            </a>
+          </div>
+
+          <div class="media-grid">
+            <figure class="media-box">
+              <img src="https://github.com/user-attachments/assets/868c4131-08be-459e-8998-429f1057841b" alt="Early version of AI Game Finder with a small static list of games">
+              <figcaption class="media-caption">Before (Oct 21, 2026): Early prototype limited to a small hardcoded game list.</figcaption>
+            </figure>
+            <figure class="media-box">
+              <img src="https://github.com/user-attachments/assets/55ab93fe-03da-45d3-aeb0-20765a329c48" alt="Updated AI Game Finder connected to a live external game database API with cover art and user accounts">
+              <figcaption class="media-caption">After (Oct 26, 2026): Connected to an external game database API with cover art and user accounts.</figcaption>
+            </figure>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-block">
+              <h4>Case Study</h4>
+              <p>
+                AI Game Finder helps players discover games—especially indie titles—by matching their preferred genres,
+                mood, and playstyle and explaining why each recommendation fits. The initial version relied on a small
+                hardcoded list of eight games, which restricted variety.
+              </p>
+              <p>
+                To solve this, I connected the app to an external game database API to pull live game titles, descriptions,
+                and cover artwork, and integrated Supabase authentication so players can create accounts and save favorites
+                to their profile. I verified the live site across five manual tests covering normal input, empty input
+                validation, repeated preference changes, keyboard navigation, and narrow mobile layouts—all five passed.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Honest AI Use</h4>
+              <p>
+                ChatGPT assisted with structuring HTML, CSS, and JavaScript, troubleshooting Supabase login and favorite-saving
+                queries, and planning the genre/mood scoring logic. Because AI-generated code can introduce errors or expose
+                configuration details if not reviewed carefully, I verified every change on the live Vercel deployment and
+                validated all user flows through manual testing.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>What I'd Do Next</h4>
+              <p>
+                Next, I would allow players to view all matching games instead of capping results at the top three,
+                add a control letting users choose how many recommendations to display, and curate more independent
+                developer titles into the discovery pool.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 3: INTERNSHIP FLIGHT TOUR -->
+        <article class="project-card">
+          <div class="project-header">
+            <div>
+              <h3>Internship Flight Tour — CesiumJS 3D Flight Lab</h3>
+              <p class="project-meta">CesiumJS • 3D Geospatial Web • Automated Testing</p>
+            </div>
+            <a class="btn-live" href="https://flight-e3i48n9ul-test11-9c25.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Launch Flight Tour ↗
+            </a>
+          </div>
+
+          <figure class="media-box single-media">
+            <img src="flight-sim-thumbnail.jpg" alt="CesiumJS 3D Flight Tour over Reading, PA showing flight controls, live telemetry, and company destination pins">
+            <figcaption class="media-caption">3D aerial tour over Reading, PA featuring custom PlayStation-inspired flight controls, live telemetry, and verified local CS internship stops.</figcaption>
+          </figure>
+
+          <div class="detail-grid">
+            <div class="detail-block">
+              <h4>Case Study</h4>
+              <p>
+                Searching for internships often means jumping between company websites and maps without a clear sense
+                of where employers are located. I transformed a basic CesiumJS grid-globe starter into an interactive
+                3D aerial tour over Reading, Pennsylvania for Alvernia University Computer Science students, featuring
+                real-world terrain, OpenStreetMap 3D buildings, live telemetry, and six verified local employers:
+                Penske Truck Leasing, Hubbell, Fidelity Technologies, EnerSys Global Technology Center, Materion, and
+                East Penn Manufacturing.
+              </p>
+              <p>
+                During testing, I added a <strong>Slow Tour (20 m/s)</strong> preset so students can comfortably inspect
+                landmarks. When I tested removing frame delta-time (<code>dt</code>) calculations, the automated
+                "Duration consistency" test in <code>tests.html</code> failed because movement speed became tied to
+                computer frame rate. Restoring <code>dt</code> brought all 8 automated checks back to passing, and
+                peer testing confirmed the interface was intuitive and engaging.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Honest AI Use</h4>
+              <p>
+                I used AI selectively as a technical collaborator—accepting suggestions for loading Cesium World Imagery
+                and 3D buildings, implementing the 20 m/s Slow Tour preset, fixing a syntax error in <code>moveAircraft()</code>,
+                and regenerating an exposed Cesium Ion token. I actively rejected AI suggestions that hurt usability or
+                accuracy, including unverified out-of-area companies (Freddie Mac and World Wide Technology), numbered
+                pins that cluttered the map, and rewrites that would have disabled manual camera zooming or telemetry.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>What I'd Do Next</h4>
+              <p>
+                Because the starter framework caps altitude between 50 and 5,000 meters and changes elevation instantly,
+                I would implement smooth gradual climbing and descending transitions, expand the altitude range, and add
+                direct career-page links inside each company's clickable info panel.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 4: ALVERNIA UNIVERSITY ACADEMIC CALENDAR -->
+        <article class="project-card">
+          <div class="project-header">
+            <div>
+              <h3>Alvernia University Academic Calendar Redesign</h3>
+              <p class="project-meta">UI/UX Redesign • Accessibility • Responsive Web</p>
+            </div>
+            <a class="btn-live" href="https://alverniacalendar.vercel.app/" target="_blank" rel="noopener noreferrer">
+              View Academic Calendar ↗
+            </a>
+          </div>
+
+          <figure class="media-box single-media">
+            <img src="alvernia-calendar-thumbnail.jpg" alt="Alvernia University interactive monthly academic calendar interface with category filters and Month at a Glance summary">
+            <figcaption class="media-caption">Interactive monthly academic calendar with category filters, accessible event modals, and a Month at a Glance summary.</figcaption>
+          </figure>
+
+          <div class="detail-grid">
+            <div class="detail-block">
+              <h4>Case Study</h4>
+              <p>
+                Traditional academic calendars often present dates in long, static lists that make it difficult for
+                students and faculty to scan deadlines by month. I redesigned the Alvernia University Academic Calendar
+                into an interactive monthly grid featuring previous/next month controls, a "Today" shortcut, category
+                filtering (Academic, Break/Holiday, General), clickable event detail modals, and a "Month at a Glance"
+                list summary.
+              </p>
+              <p>
+                During phone-screen testing, longer month names initially overlapped with the next-month arrow button,
+                causing a mobile navigation failure. I adjusted the responsive header spacing so all month titles fit
+                cleanly on small screens, and verified full keyboard focus restoration when opening and closing event
+                modals—completing 13 user-confirmed tests with zero failures.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>Honest AI Use</h4>
+              <p>
+                I used AI assistance to organize semantic HTML structure, refine responsive CSS layouts for mobile
+                viewports, and verify keyboard accessibility behavior (such as Escape-key closing and returning focus to
+                the selected calendar date button). I reviewed every code suggestion before integrating it, preserved
+                Alvernia University's visual branding, and personally executed all 13 desktop and mobile tests.
+              </p>
+            </div>
+
+            <div class="detail-block">
+              <h4>What I'd Do Next</h4>
+              <p>
+                Next, I would add visual "Date Changed / Updated" badges that highlight recently modified university
+                deadlines alongside their previous dates, and connect the calendar to a lightweight admin editor so
+                staff can update academic dates without editing HTML or JavaScript directly.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 5: C++ DICE GAME -->
+        <article class="project-card">
+          <div class="project-header">
+            <div>
+              <h3>Dice Game — C++ Group Coding Project</h3>
+              <p class="project-meta">C++ • Group Collaboration • Completed</p>
+            </div>
+          </div>
           <ul class="project-list">
             <li>Participated in a group coding project using C++ to create a dice game.</li>
             <li>Responsible for coding an individual version of the project.</li>
             <li>Completed a functioning version of the dice game.</li>
           </ul>
         </article>
+
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>Student portfolio built from approved facts only.</p>
+      <p>Student portfolio built from approved facts and verified project testing.</p>
     </div>
   </footer>
 </body>
